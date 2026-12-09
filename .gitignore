@@ -1,0 +1,10 @@
+mac_test_config.json
+.known_hosts
+research/.known_hosts
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+M0/
+M0.1/
+M1.5/

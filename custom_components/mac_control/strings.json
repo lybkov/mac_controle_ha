@@ -1,0 +1,158 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Mac computer",
+        "description": "Enter SSH connection details for your Mac.",
+        "data": {
+          "name": "Computer name",
+          "host": "IP address or hostname",
+          "port": "SSH port",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "confirm_host_key": {
+        "title": "Confirm SSH host key",
+        "description": "Verify the SSH server fingerprint for {host} before trusting it:\n\n`{fingerprint}`\n\nClick Submit to trust this key and fetch installed applications."
+      },
+      "select_apps": {
+        "title": "Select applications",
+        "description": "Choose applications to close safely.",
+        "data": {
+          "selected_apps": "Applications"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate SSH",
+        "description": "Enter updated SSH credentials for your Mac.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid host address or hostname.",
+      "cannot_connect": "Failed to connect to Mac over SSH.",
+      "invalid_auth": "Invalid SSH username or password.",
+      "host_key_failed": "SSH host key verification failed.",
+      "timeout": "Connection timed out.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Mac is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "unknown": "Unexpected error."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connection and timeouts",
+        "description": "Leave password empty to keep the current password.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "SSH port",
+          "username": "Username",
+          "password": "New password (optional)",
+          "scan_interval": "State polling interval (s)",
+          "connect_timeout": "SSH connect timeout (s)",
+          "command_timeout": "Command timeout (s)",
+          "app_quit_timeout": "App quit timeout (s)",
+          "total_timeout": "Total scenario timeout (s)",
+          "parallels_recheck_delay": "Parallels re-check delay (s)"
+        }
+      },
+      "select_apps": {
+        "title": "Select applications",
+        "data": {
+          "selected_apps": "Applications"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid host address or hostname.",
+      "cannot_connect": "Failed to connect to Mac over SSH.",
+      "invalid_auth": "Invalid SSH username or password.",
+      "host_key_failed": "SSH host key verification failed.",
+      "timeout": "Connection timed out.",
+      "unknown": "Unexpected error."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "mac_available": {
+        "name": "Reachable"
+      },
+      "operation_running": {
+        "name": "Operation running"
+      },
+      "control_blocked": {
+        "name": "Control blocked"
+      }
+    },
+    "sensor": {
+      "running_apps_count": {
+        "name": "Running selected apps"
+      },
+      "running_vms_count": {
+        "name": "Running VMs"
+      },
+      "suspended_vms_count": {
+        "name": "Suspended VMs"
+      },
+      "last_operation": {
+        "name": "Last operation"
+      }
+    },
+    "button": {
+      "quit_selected_apps": {
+        "name": "Quit selected apps"
+      },
+      "refresh_state": {
+        "name": "Refresh state"
+      },
+      "recover_control": {
+        "name": "Recover control"
+      },
+      "quit_single_app": {
+        "name": "Quit {app_name}"
+      }
+    }
+  },
+  "exceptions": {
+    "concurrent_operation": {
+      "message": "Another shutdown operation is already in progress for this Mac."
+    },
+    "uncertain_state": {
+      "message": "Host state is uncertain after an interrupted operation. Run Recover control before retrying."
+    },
+    "recovery_failed": {
+      "message": "Control recovery did not pass safety verification: {reason}"
+    }
+  },
+  "issues": {
+    "uncertain_control_state": {
+      "title": "Confirm Mac Control recovery for {name}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Confirm previous operation completion",
+            "description": "Make sure the previous operation on the computer has finished and virtual machines are not in the process of suspending. After confirmation, the integration will re-check the computer state and restore control.",
+            "data": {
+              "confirm": "I confirm the previous operation has finished"
+            }
+          }
+        },
+        "error": {
+          "confirmation_required": "Please confirm completion before unlocking.",
+          "recovery_failed": "Safety verification failed. Ensure the Mac is reachable and no VMs are in a transitional state."
+        },
+        "abort": {
+          "unknown": "Integration entry is unavailable."
+        }
+      }
+    }
+  }
+}

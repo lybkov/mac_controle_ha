@@ -1,0 +1,12 @@
+{
+  "domain": "mac_control",
+  "name": "Mac Control",
+  "codeowners": ["@lybkov"],
+  "config_flow": true,
+  "documentation": "https://github.com/lybkov/mac_controle_ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/lybkov/mac_controle_ha/issues",
+  "requirements": ["asyncssh>=2.14.0"],
+  "version": "0.1.5"
+}
